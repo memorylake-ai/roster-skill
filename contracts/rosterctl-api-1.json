@@ -246,6 +246,18 @@
       "flags": [],
       "write": false
     },
+    "folder list": {
+      "args": "<员工>",
+      "flags": [],
+      "write": false
+    },
+    "folder add": {
+      "args": "<员工> <路径> [--name <名字>]",
+      "flags": [
+        "--name"
+      ],
+      "write": true
+    },
     "colleague list": {
       "args": "<员工>",
       "flags": [],
