@@ -184,6 +184,13 @@
       ],
       "write": true
     },
+    "service tiers": {
+      "args": "<服务 id> [工具=档位 …] --for <员工>",
+      "flags": [
+        "--for"
+      ],
+      "write": true
+    },
     "group list": {
       "args": "<员工> [--refresh]",
       "flags": [

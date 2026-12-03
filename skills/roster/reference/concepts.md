@@ -49,7 +49,7 @@
 ## 外部服务
 
 外部服务（MCP，如 DeepWiki、GitHub）全机接一次，员工各自开关。`rosterctl service list --json` 看已接入的与推荐目录。
-推荐目录里不要凭据、也不要登录授权的（`aiCanAdd`），员工开了「全部放行」时可以 `rosterctl service add <服务 id> --for <员工> --json` 接入并打开；其余（填 key、登录授权、自定义服务）以及确认工具档位都要人在「技能与服务」里做。
+推荐目录里不要凭据、也不要登录授权的（`aiCanAdd`），员工开了「全部放行」时可以 `rosterctl service add <服务 id> --for <员工> --json` 接入并打开，工具档位按建议确认（`service tiers` 可改）；已接入的服务（人填过 key、授权过的也算）直接 `service add` 给员工打开。填 key、浏览器登录授权只能人在「技能与服务」里做。
 
 ## 记忆
 

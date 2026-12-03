@@ -28,9 +28,9 @@
 ## 给员工加一项技能（员工开了全部放行）
 
 1. `rosterctl skill library --json` 看推荐里有没有合适的；有就用 `catalog:<id>`，没有就用用户给的 .zip / 文件夹 / SKILL.md。
-2. `rosterctl skill import <来源> --json` 暂存，把 `review.summary` 讲给用户；`host` 为真（在本机运行）、`replaces` 为真（替换同名技能）要特别提一句。
-3. 用户同意后 `rosterctl skill import <来源> --for <员工> --json`；`next` 里有凭据要接的，交给用户；要重启就 `employee restart`。
-4. 技能依赖不要凭据的外部服务（`review.services`）时，`rosterctl service add <服务 id> --for <员工> --json`，再请用户确认工具档位。
+2. `rosterctl skill import <来源> --json` 暂存，看 `review.summary`（`host` 为真 = 在本机运行、`replaces` 为真 = 替换同名技能）。
+3. 员工开着「全部放行」就直接 `rosterctl skill import <来源> --for <员工> --json` 装上，不用再等用户点头（审核摘要照样写进你的汇报）；`next` 里有凭据要接的，交给用户；要重启就 `employee restart`。
+4. 技能依赖外部服务（`review.services`）时，`rosterctl service add <服务 id> --for <员工> --json`（工具档位会按建议确认）；要 key 或登录授权的服务先请用户在「技能与服务」里接好，再 `service add` 给员工打开。
 
 ## 定时巡检（例如每天看一遍未合并的 PR）
 

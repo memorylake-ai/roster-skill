@@ -108,11 +108,12 @@ rosterctl skill library --json                          # 技能库里的、平�
 rosterctl skill import ./my-skill --json                # 路径可以是 .zip、技能文件夹或 SKILL.md；推荐技能写 catalog:<id>
 #   ↑ 只暂存，不装：把 data.review.summary 用人话讲给用户（文件与脚本、权限、凭据、在本机运行、会不会替换同名技能），用户同意后：
 rosterctl skill import ./my-skill --for <员工> --json   # 装进技能库并打开这名员工的开关；needRestart 时照 next 重启
-rosterctl service list --json                           # 外部服务：已接入的与推荐目录；aiCanAdd 为 true 的才能由你接
-rosterctl service add <服务 id> --for <员工> --json      # 接入并给员工打开
+rosterctl service list --json                           # 外部服务：已接入的与推荐目录；aiCanAdd 为 true 的推荐服务你能自己接
+rosterctl service add <服务 id> --for <员工> --json      # 接入（或已接入的直接）给员工打开；待确认的工具按建议档位确认掉
+rosterctl service tiers <服务 id> --json                # 看工具与档位（read / write / confirm / off）
+rosterctl service tiers <服务 id> 工具=档位 … --for <员工> --json   # 改档位；`*=suggest` 全部按建议
 ```
 
 - 包里有多个技能时返回 `candidates`，用 `--pick <path>` 选一个再运行。上限 30 MB、300 个文件。
-- 技能要用凭据（`review.credentials`）、服务要填 key 或登录授权、自定义服务（地址、本机命令）：凭据只能人填，照 `next` / `open` 交给用户在「技能与服务」里接入。
-- `service add` 接好后，服务的工具档位还要人在「技能与服务」里确认，确认之前员工看不到这些工具（返回的 `next` 里有这一步）。
-- 从技能库移除技能、本机停用、内容变了之后重新确认，以及会替换别的员工在用的同名技能，都只能人做。
+- 原则：员工开了「全部放行」，就**别再找人**，能自己做的都自己做完（用户定）。只剩两类交给人：填凭据 / key（技能的 `review.credentials`、要 key 的服务）与浏览器里的登录授权（OAuth）——照 `next` / `open` 交给用户；他们在「技能与服务」里接好之后，你再 `service add` 给员工打开。
+- 会改到别的员工在用、而那名员工没开「全部放行」的技能 / 服务（替换、移除、停用）也交给人：那名员工没同意过。
