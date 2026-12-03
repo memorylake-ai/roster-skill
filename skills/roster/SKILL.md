@@ -41,7 +41,7 @@ rosterctl version --json
 让任务汇报给主管以外的人或群、彻底删除员工、换机迁移。
 
 **员工开了「全部放行」时**，AI 能把一名员工的自动任务从头搭到能跑，不用再找人：给员工登记工作文件夹（`rosterctl folder add <员工> <路径>`）、
-任务里写 `folder`（路径或 id）与 `access`（`edit` / `supervisor`）。「全部放行」本身只能人在员工的权限页打开 —— 要全自动时先请用户开一次。
+任务里写 `folder`（路径或 id）与 `access`（`edit` / `supervisor`）；给它导入技能（`rosterctl skill import <路径 | catalog:<id>> --for <员工>`）、接入不要凭据的推荐外部服务（`rosterctl service add <服务 id> --for <员工>`）。「全部放行」本身只能人在员工的权限页打开 —— 要全自动时先请用户开一次。
 
 遇到时：
 
@@ -67,6 +67,7 @@ rosterctl version --json
 | 从零搭一名能干活的员工 | 下面「新建员工」 |
 | 弄清员工、大脑、主管、群聊回应、记忆这些概念 | [reference/concepts.md](reference/concepts.md) |
 | 写一个自动任务（日报、周复盘、定时巡检、收到消息时运行） | [reference/schedules.md](reference/schedules.md) |
+| 给员工导入技能、接入外部服务 | 下面「导入技能、接入外部服务」 |
 | 照现成的做法来 | [reference/recipes.md](reference/recipes.md) |
 | 搭一个几名员工分工的团队（协作群） | [reference/team.md](reference/team.md) |
 | 员工不回消息、体检不过 | [reference/troubleshooting.md](reference/troubleshooting.md) |
@@ -97,3 +98,21 @@ rosterctl employee restart <员工> --json    # 返回里 needRestart 为真时
 ```
 
 只有白名单里的键能改；被拒时照 `reason` 告诉用户去界面改。
+
+### 导入技能、接入外部服务
+
+前提：目标员工开了「全部放行」（只能人在员工的权限页打开）。没开时这些命令只会暂存、给出审核摘要，装与接都交给人（退出码 3）。
+
+```bash
+rosterctl skill library --json                          # 技能库里的、平台提供的、推荐的（catalog），各带在用员工
+rosterctl skill import ./my-skill --json                # 路径可以是 .zip、技能文件夹或 SKILL.md；推荐技能写 catalog:<id>
+#   ↑ 只暂存，不装：把 data.review.summary 用人话讲给用户（文件与脚本、权限、凭据、在本机运行、会不会替换同名技能），用户同意后：
+rosterctl skill import ./my-skill --for <员工> --json   # 装进技能库并打开这名员工的开关；needRestart 时照 next 重启
+rosterctl service list --json                           # 外部服务：已接入的与推荐目录；aiCanAdd 为 true 的才能由你接
+rosterctl service add <服务 id> --for <员工> --json      # 接入并给员工打开
+```
+
+- 包里有多个技能时返回 `candidates`，用 `--pick <path>` 选一个再运行。上限 30 MB、300 个文件。
+- 技能要用凭据（`review.credentials`）、服务要填 key 或登录授权、自定义服务（地址、本机命令）：凭据只能人填，照 `next` / `open` 交给用户在「技能与服务」里接入。
+- `service add` 接好后，服务的工具档位还要人在「技能与服务」里确认，确认之前员工看不到这些工具（返回的 `next` 里有这一步）。
+- 从技能库移除技能、本机停用、内容变了之后重新确认，以及会替换别的员工在用的同名技能，都只能人做。

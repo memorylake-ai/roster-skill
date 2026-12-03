@@ -25,6 +25,13 @@
 2. 预设 `jobs/alert-analysis`：触发条件写清楚是哪个群、什么样的消息（比如包含「告警」）。
 3. 它要在业务代码里分析，需要指定工作文件夹 —— 员工开了「全部放行」时先 `rosterctl folder add <员工> <路径>` 登记、再在任务里写 `folder`（写路径即可），否则只能人在界面里选，告诉用户。
 
+## 给员工加一项技能（员工开了全部放行）
+
+1. `rosterctl skill library --json` 看推荐里有没有合适的；有就用 `catalog:<id>`，没有就用用户给的 .zip / 文件夹 / SKILL.md。
+2. `rosterctl skill import <来源> --json` 暂存，把 `review.summary` 讲给用户；`host` 为真（在本机运行）、`replaces` 为真（替换同名技能）要特别提一句。
+3. 用户同意后 `rosterctl skill import <来源> --for <员工> --json`；`next` 里有凭据要接的，交给用户；要重启就 `employee restart`。
+4. 技能依赖不要凭据的外部服务（`review.services`）时，`rosterctl service add <服务 id> --for <员工> --json`，再请用户确认工具档位。
+
 ## 定时巡检（例如每天看一遍未合并的 PR）
 
 1. 从一个已有任务或日报预设起步，把提示词改成巡检要做的事、写清楚要汇报的格式。

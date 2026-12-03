@@ -43,7 +43,13 @@
 ## 技能
 
 员工可以装技能（比如读写文档、查数据）。`rosterctl skill list <员工> --json` 看已有技能与开关；`skill enable / disable` 开关。
-需要填凭据的技能，打开时会交给人。从技能库安装新技能目前在界面里做。
+需要填凭据的技能，打开时会交给人。技能库全机共用：`rosterctl skill library --json` 看库里有什么、推荐什么。
+导入新技能用 `rosterctl skill import <路径 | catalog:<id>> --json`：先暂存出审核摘要给用户看；员工开了「全部放行」时加 `--for <员工>` 装上并打开开关，否则交给人在「技能与服务」里确认导入。
+
+## 外部服务
+
+外部服务（MCP，如 DeepWiki、GitHub）全机接一次，员工各自开关。`rosterctl service list --json` 看已接入的与推荐目录。
+推荐目录里不要凭据、也不要登录授权的（`aiCanAdd`），员工开了「全部放行」时可以 `rosterctl service add <服务 id> --for <员工> --json` 接入并打开；其余（填 key、登录授权、自定义服务）以及确认工具档位都要人在「技能与服务」里做。
 
 ## 记忆
 

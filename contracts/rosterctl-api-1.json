@@ -158,6 +158,32 @@
       "flags": [],
       "write": true
     },
+    "skill library": {
+      "args": "",
+      "flags": [],
+      "write": false
+    },
+    "skill import": {
+      "args": "<路径 | catalog:<推荐 id>> [--for <员工>] [--label <名字>] [--pick <包内目录>]",
+      "flags": [
+        "--for",
+        "--label",
+        "--pick"
+      ],
+      "write": true
+    },
+    "service list": {
+      "args": "",
+      "flags": [],
+      "write": false
+    },
+    "service add": {
+      "args": "<推荐服务 id> --for <员工>",
+      "flags": [
+        "--for"
+      ],
+      "write": true
+    },
     "group list": {
       "args": "<员工> [--refresh]",
       "flags": [
