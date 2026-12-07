@@ -66,7 +66,7 @@ rosterctl version --json
 |---|---|
 | 从零搭一名能干活的员工 | 下面「新建员工」 |
 | 弄清员工、大脑、主管、群聊回应、记忆这些概念 | [reference/concepts.md](reference/concepts.md) |
-| 写一个自动任务（日报、周复盘、定时巡检、收到消息时运行） | [reference/schedules.md](reference/schedules.md) |
+| 写一个自动任务（日报、周复盘、定时巡检、收到消息时运行、盯着仓库或目录有变化时运行） | [reference/schedules.md](reference/schedules.md) |
 | 给员工导入技能、接入外部服务 | 下面「导入技能、接入外部服务」 |
 | 照现成的做法来 | [reference/recipes.md](reference/recipes.md) |
 | 搭一个几名员工分工的团队（协作群） | [reference/team.md](reference/team.md) |

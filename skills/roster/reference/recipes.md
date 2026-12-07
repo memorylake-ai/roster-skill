@@ -32,6 +32,12 @@
 3. 员工开着「全部放行」就直接 `rosterctl skill import <来源> --for <员工> --json` 装上，不用再等用户点头（审核摘要照样写进你的汇报）；`next` 里有凭据要接的，交给用户；要重启就 `employee restart`。
 4. 技能依赖外部服务（`review.services`）时，`rosterctl service add <服务 id> --for <员工> --json`（工具档位会按建议确认）；要 key 或登录授权的服务先请用户在「技能与服务」里接好，再 `service add` 给员工打开。
 
+## 盯着一个仓库或目录，有变化再处理
+
+1. `rosterctl folder list <员工> --json` 确认要盯的目录已登记（没有的话见 [schedules.md](schedules.md)「盯着」）。
+2. 写任务：`"trigger_key": "change"`，`watch` 选 `git`（新提交）或 `folder`（新文件），`folder` 指到那个目录；提示词写清楚拿到一批变化后做什么、什么情况才汇报。
+3. 校验、给用户确认、创建。之后用 `schedule list` 看 `watch.state`；用户说「先别提醒」就 `schedule disable`，「继续」就 `schedule enable`。
+
 ## 定时巡检（例如每天看一遍未合并的 PR）
 
 1. 从一个已有任务或日报预设起步，把提示词改成巡检要做的事、写清楚要汇报的格式。
